@@ -227,8 +227,85 @@ define B =
 The following picture depicts the relationship between the two instances of a
 `ClassVal` created as a result of interpreting the previous program.
 
-![Relationship between instances of `ClassVal`, one each for classes name `A`
-and `B`](./obj-ClassVal.jpg)
+```plantuml
+@startuml
+skinparam fileFontName monospaced
+
+'Environments
+map "init:EnvNode" as init_EnvNode {
+}
+
+map "A_statics:EnvNode" as A_statics_EnvNode {
+}
+
+map "B_statics:EnvNode" as B_statics_EnvNode {
+}
+
+'Bindings
+map "B_statics:Bindings" as B_statics_Bindings {
+  myclass =>
+  superclass =>
+  s1 =>
+  s2 =>
+}
+
+'References
+map "s1:ValRef" as s1_ValRef {
+  val => ...
+}
+
+map "s2:ValRef" as s2_ValRef {
+  val => ...
+}
+
+'Values
+map "A:ClassVal" as A_ClassVal {
+  superClass =>
+  fields =>
+  methods =>
+  staticBindings =>
+  staticEnv =>
+}
+
+map "B:ClassVal" as B_ClassVal {
+  superClass =>
+  fields =>
+  methods =>
+  staticBindings =>
+  staticEnv =>
+}
+
+map "B:Fields" as B_Fields {
+  f1 =>
+  f2 =>
+}
+
+map "B:Methods" as B_Methods {
+  m1 =>
+  m2 =>
+}
+
+'Edges: the static chain, upward
+init_EnvNode <-- A_statics_EnvNode
+A_statics_EnvNode <-- B_statics_EnvNode
+B_statics_EnvNode -> B_statics_Bindings
+
+'Edges: the classes, to the right of their static environments
+A_statics_EnvNode <- A_ClassVal::staticEnv
+B_statics_EnvNode <- B_ClassVal::staticEnv
+A_ClassVal <-- B_ClassVal::superClass
+B_ClassVal::fields -> B_Fields
+B_ClassVal::methods -> B_Methods
+B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
+
+'Edges: static bindings
+B_statics_Bindings::myclass -[norank]-> B_ClassVal
+B_statics_Bindings::superclass -[norank]-> A_ClassVal
+B_statics_Bindings::s1 --> s1_ValRef
+B_statics_Bindings::s2 --> s2_ValRef
+
+@enduml
+```
 
 ## `ObjectVal`
 
@@ -443,50 +520,1275 @@ define B =
 
 We wish to create an instance of the class illustrated below.
 
-![Structure of the class to be created](./obj-creation-step-0.jpg)
+```plantuml
+@startuml
+skinparam fileFontName monospaced
+
+'Environments (the object's chain, blue in Alain's drawings)
+map "root:EnvNode" as root_EnvNode #line:blue {
+}
+
+map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
+}
+
+map "A_methods:EnvNode" as A_methods_EnvNode #line:blue {
+}
+
+map "B_statics:EnvNode" as B_statics_EnvNode #line:blue {
+}
+
+map "B_fields:EnvNode" as B_fields_EnvNode #line:blue {
+}
+
+map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
+}
+
+'Bindings
+map "root:Bindings" as root_Bindings {
+  self =>
+}
+
+map "A_fields:Bindings" as A_fields_Bindings {
+  p1 => nil
+  p2 => nil
+  this =>
+  self =>
+  super => ...
+}
+
+map "A_methods:Bindings" as A_methods_Bindings {
+}
+
+map "B_statics:Bindings" as B_statics_Bindings {
+  myclass =>
+  superclass =>
+  s1 =>
+  s2 =>
+}
+
+map "B_fields:Bindings" as B_fields_Bindings {
+  f1 => nil
+  f2 => nil
+  this =>
+  self =>
+  super =>
+}
+
+map "B_methods:Bindings" as B_methods_Bindings {
+  m1 => ...
+  m2 =>
+}
+
+'References
+map "objRef:ValRef" as objRef_ValRef {
+  val => nil
+}
+
+map "A_this:ValRef" as A_this_ValRef {
+  val =>
+}
+
+map "B_this:ValRef" as B_this_ValRef {
+  val =>
+}
+
+'Values
+map "parent:ObjectVal" as parent_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "objectVal:ObjectVal" as objectVal_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "m2:ProcVal" as m2_ProcVal {
+  formals => ...
+  body => ...
+  env =>
+}
+
+'The class and its static environment
+map "B:ClassVal" as B_ClassVal {
+  superClass => ...
+  fields => ...
+  methods => ...
+  staticBindings =>
+  staticEnv =>
+}
+
+map "B_class_statics:EnvNode" as B_class_statics_EnvNode {
+}
+
+map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
+}
+
+'Edges: the object's chain, upward (these set the rows)
+root_EnvNode <-[#blue]- A_fields_EnvNode
+A_fields_EnvNode <-[#blue]- A_methods_EnvNode
+A_methods_EnvNode <-[#blue]- B_statics_EnvNode
+B_statics_EnvNode <-[#blue]- B_fields_EnvNode
+B_fields_EnvNode <-[#blue]- B_methods_EnvNode
+B_methods_EnvNode -[hidden]-> objRef_ValRef
+
+'Edges: each environment's bindings, on the same row to its right
+root_EnvNode -[#blue]> root_Bindings
+A_fields_EnvNode -[#blue]> A_fields_Bindings
+A_methods_EnvNode -[#blue]> A_methods_Bindings
+B_statics_EnvNode -[#blue]> B_statics_Bindings
+B_fields_EnvNode -[#blue]> B_fields_Bindings
+B_methods_EnvNode -[#blue]> B_methods_Bindings
+
+'Edges: objects, on the same row to the left of their environments
+parent_ObjectVal::objectEnv -> A_methods_EnvNode
+objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
+
+'Edges: this, on the same row to the left
+A_this_ValRef <- A_fields_Bindings::this
+B_this_ValRef <- B_fields_Bindings::this
+
+'Edges: methods
+B_methods_Bindings::m2 -> m2_ProcVal
+B_methods_EnvNode <-[norank]- m2_ProcVal::env
+
+'Edges: the class, on the right
+B_statics_Bindings <- B_class_statics_EnvNode
+B_class_statics_EnvNode <- B_ClassVal::staticEnv
+B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
+A_class_statics_EnvNode <-- B_class_statics_EnvNode
+
+'Edges: no effect on layout
+root_Bindings::self -[norank]-> objRef_ValRef
+A_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::super -[norank]-> A_this_ValRef
+A_this_ValRef::val -[norank]-> parent_ObjectVal
+B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+
+
+hide objRef_ValRef
+hide root_EnvNode
+hide root_Bindings
+hide A_fields_EnvNode
+hide A_fields_Bindings
+hide A_methods_EnvNode
+hide A_methods_Bindings
+hide A_this_ValRef
+hide parent_ObjectVal
+hide B_statics_EnvNode
+hide B_fields_EnvNode
+hide B_fields_Bindings
+hide B_this_ValRef
+hide objectVal_ObjectVal
+hide B_methods_EnvNode
+hide B_methods_Bindings
+hide m2_ProcVal
+hide B_class_statics_EnvNode
+hide A_class_statics_EnvNode
+@enduml
+```
 
 In the first step, we create a dummy reference `objRef` to a `NilVal`.
 
-![Step 1: create a dummy reference `objRef` to a
-`NilVal`](./obj-creation-step-1.jpg)
+```plantuml
+@startuml
+skinparam fileFontName monospaced
+
+'Environments (the object's chain, blue in Alain's drawings)
+map "root:EnvNode" as root_EnvNode #line:blue {
+}
+
+map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
+}
+
+map "A_methods:EnvNode" as A_methods_EnvNode #line:blue {
+}
+
+map "B_statics:EnvNode" as B_statics_EnvNode #line:blue {
+}
+
+map "B_fields:EnvNode" as B_fields_EnvNode #line:blue {
+}
+
+map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
+}
+
+'Bindings
+map "root:Bindings" as root_Bindings {
+  self =>
+}
+
+map "A_fields:Bindings" as A_fields_Bindings {
+  p1 => nil
+  p2 => nil
+  this =>
+  self =>
+  super => ...
+}
+
+map "A_methods:Bindings" as A_methods_Bindings {
+}
+
+map "B_statics:Bindings" as B_statics_Bindings {
+  myclass =>
+  superclass =>
+  s1 =>
+  s2 =>
+}
+
+map "B_fields:Bindings" as B_fields_Bindings {
+  f1 => nil
+  f2 => nil
+  this =>
+  self =>
+  super =>
+}
+
+map "B_methods:Bindings" as B_methods_Bindings {
+  m1 => ...
+  m2 =>
+}
+
+'References
+map "objRef:ValRef" as objRef_ValRef {
+  val => nil
+}
+
+map "A_this:ValRef" as A_this_ValRef {
+  val =>
+}
+
+map "B_this:ValRef" as B_this_ValRef {
+  val =>
+}
+
+'Values
+map "parent:ObjectVal" as parent_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "objectVal:ObjectVal" as objectVal_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "m2:ProcVal" as m2_ProcVal {
+  formals => ...
+  body => ...
+  env =>
+}
+
+'The class and its static environment
+map "B:ClassVal" as B_ClassVal {
+  superClass => ...
+  fields => ...
+  methods => ...
+  staticBindings =>
+  staticEnv =>
+}
+
+map "B_class_statics:EnvNode" as B_class_statics_EnvNode {
+}
+
+map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
+}
+
+'Edges: the object's chain, upward (these set the rows)
+root_EnvNode <-[#blue]- A_fields_EnvNode
+A_fields_EnvNode <-[#blue]- A_methods_EnvNode
+A_methods_EnvNode <-[#blue]- B_statics_EnvNode
+B_statics_EnvNode <-[#blue]- B_fields_EnvNode
+B_fields_EnvNode <-[#blue]- B_methods_EnvNode
+B_methods_EnvNode -[hidden]-> objRef_ValRef
+
+'Edges: each environment's bindings, on the same row to its right
+root_EnvNode -[#blue]> root_Bindings
+A_fields_EnvNode -[#blue]> A_fields_Bindings
+A_methods_EnvNode -[#blue]> A_methods_Bindings
+B_statics_EnvNode -[#blue]> B_statics_Bindings
+B_fields_EnvNode -[#blue]> B_fields_Bindings
+B_methods_EnvNode -[#blue]> B_methods_Bindings
+
+'Edges: objects, on the same row to the left of their environments
+parent_ObjectVal::objectEnv -> A_methods_EnvNode
+objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
+
+'Edges: this, on the same row to the left
+A_this_ValRef <- A_fields_Bindings::this
+B_this_ValRef <- B_fields_Bindings::this
+
+'Edges: methods
+B_methods_Bindings::m2 -> m2_ProcVal
+B_methods_EnvNode <-[norank]- m2_ProcVal::env
+
+'Edges: the class, on the right
+B_statics_Bindings <- B_class_statics_EnvNode
+B_class_statics_EnvNode <- B_ClassVal::staticEnv
+B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
+A_class_statics_EnvNode <-- B_class_statics_EnvNode
+
+'Edges: no effect on layout
+root_Bindings::self -[norank]-> objRef_ValRef
+A_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::super -[norank]-> A_this_ValRef
+A_this_ValRef::val -[norank]-> parent_ObjectVal
+B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+
+
+hide A_fields_EnvNode
+hide A_fields_Bindings
+hide A_methods_EnvNode
+hide A_methods_Bindings
+hide A_this_ValRef
+hide parent_ObjectVal
+hide B_statics_EnvNode
+hide B_fields_EnvNode
+hide B_fields_Bindings
+hide B_this_ValRef
+hide objectVal_ObjectVal
+hide B_methods_EnvNode
+hide B_methods_Bindings
+hide m2_ProcVal
+hide B_class_statics_EnvNode
+hide A_class_statics_EnvNode
+@enduml
+```
 
 In the second step, we make a parent object (recursively), binding `self` to the
 object reference.
 
-![Step 2: make a parent object, binding `self` to the object
-reference](./obj-creation-step-2.jpg)
+```plantuml
+@startuml
+skinparam fileFontName monospaced
+
+'Environments (the object's chain, blue in Alain's drawings)
+map "root:EnvNode" as root_EnvNode #line:blue {
+}
+
+map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
+}
+
+map "A_methods:EnvNode" as A_methods_EnvNode #line:blue {
+}
+
+map "B_statics:EnvNode" as B_statics_EnvNode #line:blue {
+}
+
+map "B_fields:EnvNode" as B_fields_EnvNode #line:blue {
+}
+
+map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
+}
+
+'Bindings
+map "root:Bindings" as root_Bindings {
+  self =>
+}
+
+map "A_fields:Bindings" as A_fields_Bindings {
+  p1 => nil
+  p2 => nil
+  this =>
+  self =>
+  super => ...
+}
+
+map "A_methods:Bindings" as A_methods_Bindings {
+}
+
+map "B_statics:Bindings" as B_statics_Bindings {
+  myclass =>
+  superclass =>
+  s1 =>
+  s2 =>
+}
+
+map "B_fields:Bindings" as B_fields_Bindings {
+  f1 => nil
+  f2 => nil
+  this =>
+  self =>
+  super =>
+}
+
+map "B_methods:Bindings" as B_methods_Bindings {
+  m1 => ...
+  m2 =>
+}
+
+'References
+map "objRef:ValRef" as objRef_ValRef {
+  val => nil
+}
+
+map "A_this:ValRef" as A_this_ValRef {
+  val =>
+}
+
+map "B_this:ValRef" as B_this_ValRef {
+  val =>
+}
+
+'Values
+map "parent:ObjectVal" as parent_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "objectVal:ObjectVal" as objectVal_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "m2:ProcVal" as m2_ProcVal {
+  formals => ...
+  body => ...
+  env =>
+}
+
+'The class and its static environment
+map "B:ClassVal" as B_ClassVal {
+  superClass => ...
+  fields => ...
+  methods => ...
+  staticBindings =>
+  staticEnv =>
+}
+
+map "B_class_statics:EnvNode" as B_class_statics_EnvNode {
+}
+
+map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
+}
+
+'Edges: the object's chain, upward (these set the rows)
+root_EnvNode <-[#blue]- A_fields_EnvNode
+A_fields_EnvNode <-[#blue]- A_methods_EnvNode
+A_methods_EnvNode <-[#blue]- B_statics_EnvNode
+B_statics_EnvNode <-[#blue]- B_fields_EnvNode
+B_fields_EnvNode <-[#blue]- B_methods_EnvNode
+B_methods_EnvNode -[hidden]-> objRef_ValRef
+
+'Edges: each environment's bindings, on the same row to its right
+root_EnvNode -[#blue]> root_Bindings
+A_fields_EnvNode -[#blue]> A_fields_Bindings
+A_methods_EnvNode -[#blue]> A_methods_Bindings
+B_statics_EnvNode -[#blue]> B_statics_Bindings
+B_fields_EnvNode -[#blue]> B_fields_Bindings
+B_methods_EnvNode -[#blue]> B_methods_Bindings
+
+'Edges: objects, on the same row to the left of their environments
+parent_ObjectVal::objectEnv -> A_methods_EnvNode
+objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
+
+'Edges: this, on the same row to the left
+A_this_ValRef <- A_fields_Bindings::this
+B_this_ValRef <- B_fields_Bindings::this
+
+'Edges: methods
+B_methods_Bindings::m2 -> m2_ProcVal
+B_methods_EnvNode <-[norank]- m2_ProcVal::env
+
+'Edges: the class, on the right
+B_statics_Bindings <- B_class_statics_EnvNode
+B_class_statics_EnvNode <- B_ClassVal::staticEnv
+B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
+A_class_statics_EnvNode <-- B_class_statics_EnvNode
+
+'Edges: no effect on layout
+root_Bindings::self -[norank]-> objRef_ValRef
+A_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::super -[norank]-> A_this_ValRef
+A_this_ValRef::val -[norank]-> parent_ObjectVal
+B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+
+
+hide B_statics_EnvNode
+hide B_fields_EnvNode
+hide B_fields_Bindings
+hide B_this_ValRef
+hide objectVal_ObjectVal
+hide B_methods_EnvNode
+hide B_methods_Bindings
+hide m2_ProcVal
+hide B_class_statics_EnvNode
+hide A_class_statics_EnvNode
+@enduml
+```
 
 In the third step, we extend the parent object environment by the static
 bindings of the class.
 
-![Step 3: extend the parent object environment by the static bindings of the
-class](./obj-creation-step-3.jpg)
+```plantuml
+@startuml
+skinparam fileFontName monospaced
+
+'Environments (the object's chain, blue in Alain's drawings)
+map "root:EnvNode" as root_EnvNode #line:blue {
+}
+
+map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
+}
+
+map "A_methods:EnvNode" as A_methods_EnvNode #line:blue {
+}
+
+map "B_statics:EnvNode" as B_statics_EnvNode #line:blue {
+}
+
+map "B_fields:EnvNode" as B_fields_EnvNode #line:blue {
+}
+
+map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
+}
+
+'Bindings
+map "root:Bindings" as root_Bindings {
+  self =>
+}
+
+map "A_fields:Bindings" as A_fields_Bindings {
+  p1 => nil
+  p2 => nil
+  this =>
+  self =>
+  super => ...
+}
+
+map "A_methods:Bindings" as A_methods_Bindings {
+}
+
+map "B_statics:Bindings" as B_statics_Bindings {
+  myclass =>
+  superclass =>
+  s1 =>
+  s2 =>
+}
+
+map "B_fields:Bindings" as B_fields_Bindings {
+  f1 => nil
+  f2 => nil
+  this =>
+  self =>
+  super =>
+}
+
+map "B_methods:Bindings" as B_methods_Bindings {
+  m1 => ...
+  m2 =>
+}
+
+'References
+map "objRef:ValRef" as objRef_ValRef {
+  val => nil
+}
+
+map "A_this:ValRef" as A_this_ValRef {
+  val =>
+}
+
+map "B_this:ValRef" as B_this_ValRef {
+  val =>
+}
+
+'Values
+map "parent:ObjectVal" as parent_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "objectVal:ObjectVal" as objectVal_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "m2:ProcVal" as m2_ProcVal {
+  formals => ...
+  body => ...
+  env =>
+}
+
+'The class and its static environment
+map "B:ClassVal" as B_ClassVal {
+  superClass => ...
+  fields => ...
+  methods => ...
+  staticBindings =>
+  staticEnv =>
+}
+
+map "B_class_statics:EnvNode" as B_class_statics_EnvNode {
+}
+
+map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
+}
+
+'Edges: the object's chain, upward (these set the rows)
+root_EnvNode <-[#blue]- A_fields_EnvNode
+A_fields_EnvNode <-[#blue]- A_methods_EnvNode
+A_methods_EnvNode <-[#blue]- B_statics_EnvNode
+B_statics_EnvNode <-[#blue]- B_fields_EnvNode
+B_fields_EnvNode <-[#blue]- B_methods_EnvNode
+B_methods_EnvNode -[hidden]-> objRef_ValRef
+
+'Edges: each environment's bindings, on the same row to its right
+root_EnvNode -[#blue]> root_Bindings
+A_fields_EnvNode -[#blue]> A_fields_Bindings
+A_methods_EnvNode -[#blue]> A_methods_Bindings
+B_statics_EnvNode -[#blue]> B_statics_Bindings
+B_fields_EnvNode -[#blue]> B_fields_Bindings
+B_methods_EnvNode -[#blue]> B_methods_Bindings
+
+'Edges: objects, on the same row to the left of their environments
+parent_ObjectVal::objectEnv -> A_methods_EnvNode
+objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
+
+'Edges: this, on the same row to the left
+A_this_ValRef <- A_fields_Bindings::this
+B_this_ValRef <- B_fields_Bindings::this
+
+'Edges: methods
+B_methods_Bindings::m2 -> m2_ProcVal
+B_methods_EnvNode <-[norank]- m2_ProcVal::env
+
+'Edges: the class, on the right
+B_statics_Bindings <- B_class_statics_EnvNode
+B_class_statics_EnvNode <- B_ClassVal::staticEnv
+B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
+A_class_statics_EnvNode <-- B_class_statics_EnvNode
+
+'Edges: no effect on layout
+root_Bindings::self -[norank]-> objRef_ValRef
+A_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::super -[norank]-> A_this_ValRef
+A_this_ValRef::val -[norank]-> parent_ObjectVal
+B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+
+
+hide B_fields_EnvNode
+hide B_fields_Bindings
+hide B_this_ValRef
+hide objectVal_ObjectVal
+hide B_methods_EnvNode
+hide B_methods_Bindings
+hide m2_ProcVal
+hide B_class_statics_EnvNode
+hide A_class_statics_EnvNode
+@enduml
+```
 
 In the fourth step, we extend the environment of the previous step with new
 field bindings. Fields are initialized to `nil`. We also add bindings for
 `this`, `self`, and `super`.
 
-![Step 4: extend the environment of Step 3 with new field
-bindings](./obj-creation-step-4.jpg)
+```plantuml
+@startuml
+skinparam fileFontName monospaced
+
+'Environments (the object's chain, blue in Alain's drawings)
+map "root:EnvNode" as root_EnvNode #line:blue {
+}
+
+map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
+}
+
+map "A_methods:EnvNode" as A_methods_EnvNode #line:blue {
+}
+
+map "B_statics:EnvNode" as B_statics_EnvNode #line:blue {
+}
+
+map "B_fields:EnvNode" as B_fields_EnvNode #line:blue {
+}
+
+map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
+}
+
+'Bindings
+map "root:Bindings" as root_Bindings {
+  self =>
+}
+
+map "A_fields:Bindings" as A_fields_Bindings {
+  p1 => nil
+  p2 => nil
+  this =>
+  self =>
+  super => ...
+}
+
+map "A_methods:Bindings" as A_methods_Bindings {
+}
+
+map "B_statics:Bindings" as B_statics_Bindings {
+  myclass =>
+  superclass =>
+  s1 =>
+  s2 =>
+}
+
+map "B_fields:Bindings" as B_fields_Bindings {
+  f1 => nil
+  f2 => nil
+  this =>
+  self =>
+  super =>
+}
+
+map "B_methods:Bindings" as B_methods_Bindings {
+  m1 => ...
+  m2 =>
+}
+
+'References
+map "objRef:ValRef" as objRef_ValRef {
+  val => nil
+}
+
+map "A_this:ValRef" as A_this_ValRef {
+  val =>
+}
+
+map "B_this:ValRef" as B_this_ValRef {
+  val =>
+}
+
+'Values
+map "parent:ObjectVal" as parent_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "objectVal:ObjectVal" as objectVal_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "m2:ProcVal" as m2_ProcVal {
+  formals => ...
+  body => ...
+  env =>
+}
+
+'The class and its static environment
+map "B:ClassVal" as B_ClassVal {
+  superClass => ...
+  fields => ...
+  methods => ...
+  staticBindings =>
+  staticEnv =>
+}
+
+map "B_class_statics:EnvNode" as B_class_statics_EnvNode {
+}
+
+map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
+}
+
+'Edges: the object's chain, upward (these set the rows)
+root_EnvNode <-[#blue]- A_fields_EnvNode
+A_fields_EnvNode <-[#blue]- A_methods_EnvNode
+A_methods_EnvNode <-[#blue]- B_statics_EnvNode
+B_statics_EnvNode <-[#blue]- B_fields_EnvNode
+B_fields_EnvNode <-[#blue]- B_methods_EnvNode
+B_methods_EnvNode -[hidden]-> objRef_ValRef
+
+'Edges: each environment's bindings, on the same row to its right
+root_EnvNode -[#blue]> root_Bindings
+A_fields_EnvNode -[#blue]> A_fields_Bindings
+A_methods_EnvNode -[#blue]> A_methods_Bindings
+B_statics_EnvNode -[#blue]> B_statics_Bindings
+B_fields_EnvNode -[#blue]> B_fields_Bindings
+B_methods_EnvNode -[#blue]> B_methods_Bindings
+
+'Edges: objects, on the same row to the left of their environments
+parent_ObjectVal::objectEnv -> A_methods_EnvNode
+objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
+
+'Edges: this, on the same row to the left
+A_this_ValRef <- A_fields_Bindings::this
+B_this_ValRef <- B_fields_Bindings::this
+
+'Edges: methods
+B_methods_Bindings::m2 -> m2_ProcVal
+B_methods_EnvNode <-[norank]- m2_ProcVal::env
+
+'Edges: the class, on the right
+B_statics_Bindings <- B_class_statics_EnvNode
+B_class_statics_EnvNode <- B_ClassVal::staticEnv
+B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
+A_class_statics_EnvNode <-- B_class_statics_EnvNode
+
+'Edges: no effect on layout
+root_Bindings::self -[norank]-> objRef_ValRef
+A_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::super -[norank]-> A_this_ValRef
+A_this_ValRef::val -[norank]-> parent_ObjectVal
+B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+
+
+hide B_methods_EnvNode
+hide B_methods_Bindings
+hide m2_ProcVal
+hide B_class_statics_EnvNode
+hide A_class_statics_EnvNode
+@enduml
+```
 
 In the fifth step, we extend the object environment with method bindings, as was
 done when processing the declarations of a `letrec` expression.
 
-![Step 5: extend the object environment with method
-bindings](./obj-creation-step-5.jpg)
+```plantuml
+@startuml
+skinparam fileFontName monospaced
+
+'Environments (the object's chain, blue in Alain's drawings)
+map "root:EnvNode" as root_EnvNode #line:blue {
+}
+
+map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
+}
+
+map "A_methods:EnvNode" as A_methods_EnvNode #line:blue {
+}
+
+map "B_statics:EnvNode" as B_statics_EnvNode #line:blue {
+}
+
+map "B_fields:EnvNode" as B_fields_EnvNode #line:blue {
+}
+
+map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
+}
+
+'Bindings
+map "root:Bindings" as root_Bindings {
+  self =>
+}
+
+map "A_fields:Bindings" as A_fields_Bindings {
+  p1 => nil
+  p2 => nil
+  this =>
+  self =>
+  super => ...
+}
+
+map "A_methods:Bindings" as A_methods_Bindings {
+}
+
+map "B_statics:Bindings" as B_statics_Bindings {
+  myclass =>
+  superclass =>
+  s1 =>
+  s2 =>
+}
+
+map "B_fields:Bindings" as B_fields_Bindings {
+  f1 => nil
+  f2 => nil
+  this =>
+  self =>
+  super =>
+}
+
+map "B_methods:Bindings" as B_methods_Bindings {
+  m1 => ...
+  m2 =>
+}
+
+'References
+map "objRef:ValRef" as objRef_ValRef {
+  val => nil
+}
+
+map "A_this:ValRef" as A_this_ValRef {
+  val =>
+}
+
+map "B_this:ValRef" as B_this_ValRef {
+  val =>
+}
+
+'Values
+map "parent:ObjectVal" as parent_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "objectVal:ObjectVal" as objectVal_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "m2:ProcVal" as m2_ProcVal {
+  formals => ...
+  body => ...
+  env =>
+}
+
+'The class and its static environment
+map "B:ClassVal" as B_ClassVal {
+  superClass => ...
+  fields => ...
+  methods => ...
+  staticBindings =>
+  staticEnv =>
+}
+
+map "B_class_statics:EnvNode" as B_class_statics_EnvNode {
+}
+
+map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
+}
+
+'Edges: the object's chain, upward (these set the rows)
+root_EnvNode <-[#blue]- A_fields_EnvNode
+A_fields_EnvNode <-[#blue]- A_methods_EnvNode
+A_methods_EnvNode <-[#blue]- B_statics_EnvNode
+B_statics_EnvNode <-[#blue]- B_fields_EnvNode
+B_fields_EnvNode <-[#blue]- B_methods_EnvNode
+B_methods_EnvNode -[hidden]-> objRef_ValRef
+
+'Edges: each environment's bindings, on the same row to its right
+root_EnvNode -[#blue]> root_Bindings
+A_fields_EnvNode -[#blue]> A_fields_Bindings
+A_methods_EnvNode -[#blue]> A_methods_Bindings
+B_statics_EnvNode -[#blue]> B_statics_Bindings
+B_fields_EnvNode -[#blue]> B_fields_Bindings
+B_methods_EnvNode -[#blue]> B_methods_Bindings
+
+'Edges: objects, on the same row to the left of their environments
+parent_ObjectVal::objectEnv -> A_methods_EnvNode
+objectVal_ObjectVal::objectEnv -> B_methods_EnvNode
+
+'Edges: this, on the same row to the left
+A_this_ValRef <- A_fields_Bindings::this
+B_this_ValRef <- B_fields_Bindings::this
+
+'Edges: methods
+B_methods_Bindings::m2 -> m2_ProcVal
+B_methods_EnvNode <-[norank]- m2_ProcVal::env
+
+'Edges: the class, on the right
+B_statics_Bindings <- B_class_statics_EnvNode
+B_class_statics_EnvNode <- B_ClassVal::staticEnv
+B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
+A_class_statics_EnvNode <-- B_class_statics_EnvNode
+
+'Edges: no effect on layout
+root_Bindings::self -[norank]-> objRef_ValRef
+A_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::super -[norank]-> A_this_ValRef
+A_this_ValRef::val -[norank]-> parent_ObjectVal
+B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+
+
+hide B_class_statics_EnvNode
+hide A_class_statics_EnvNode
+@enduml
+```
 
 In the sixth step, we set `objRef` to refer to the newly created object. The
 `ObjectVal` instance is the value returned by the `new` operator.
 
-![Step 6: set `objRef` to refer to the newly created
-object](./obj-creation-step-6.jpg)
+```plantuml
+@startuml
+skinparam fileFontName monospaced
+
+'Environments (the object's chain, blue in Alain's drawings)
+map "root:EnvNode" as root_EnvNode #line:blue {
+}
+
+map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
+}
+
+map "A_methods:EnvNode" as A_methods_EnvNode #line:blue {
+}
+
+map "B_statics:EnvNode" as B_statics_EnvNode #line:blue {
+}
+
+map "B_fields:EnvNode" as B_fields_EnvNode #line:blue {
+}
+
+map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
+}
+
+'Bindings
+map "root:Bindings" as root_Bindings {
+  self =>
+}
+
+map "A_fields:Bindings" as A_fields_Bindings {
+  p1 => nil
+  p2 => nil
+  this =>
+  self =>
+  super => ...
+}
+
+map "A_methods:Bindings" as A_methods_Bindings {
+}
+
+map "B_statics:Bindings" as B_statics_Bindings {
+  myclass =>
+  superclass =>
+  s1 =>
+  s2 =>
+}
+
+map "B_fields:Bindings" as B_fields_Bindings {
+  f1 => nil
+  f2 => nil
+  this =>
+  self =>
+  super =>
+}
+
+map "B_methods:Bindings" as B_methods_Bindings {
+  m1 => ...
+  m2 =>
+}
+
+'References
+map "objRef:ValRef" as objRef_ValRef {
+  val =>
+}
+
+map "A_this:ValRef" as A_this_ValRef {
+  val =>
+}
+
+map "B_this:ValRef" as B_this_ValRef {
+  val =>
+}
+
+'Values
+map "parent:ObjectVal" as parent_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "objectVal:ObjectVal" as objectVal_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "m2:ProcVal" as m2_ProcVal {
+  formals => ...
+  body => ...
+  env =>
+}
+
+'The class and its static environment
+map "B:ClassVal" as B_ClassVal {
+  superClass => ...
+  fields => ...
+  methods => ...
+  staticBindings =>
+  staticEnv =>
+}
+
+map "B_class_statics:EnvNode" as B_class_statics_EnvNode {
+}
+
+map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
+}
+
+'Edges: the object's chain, upward (these set the rows)
+root_EnvNode <-[#blue]- A_fields_EnvNode
+A_fields_EnvNode <-[#blue]- A_methods_EnvNode
+A_methods_EnvNode <-[#blue]- B_statics_EnvNode
+B_statics_EnvNode <-[#blue]- B_fields_EnvNode
+B_fields_EnvNode <-[#blue]- B_methods_EnvNode
+B_methods_EnvNode -[hidden]-> objRef_ValRef
+
+'Edges: each environment's bindings, on the same row to its right
+root_EnvNode -[#blue]> root_Bindings
+A_fields_EnvNode -[#blue]> A_fields_Bindings
+A_methods_EnvNode -[#blue]> A_methods_Bindings
+B_statics_EnvNode -[#blue]> B_statics_Bindings
+B_fields_EnvNode -[#blue]> B_fields_Bindings
+B_methods_EnvNode -[#blue]> B_methods_Bindings
+
+'Edges: objects, on the same row to the left of their environments
+parent_ObjectVal::objectEnv -> A_methods_EnvNode
+objectVal_ObjectVal::objectEnv -> B_methods_EnvNode
+
+'Edges: this, on the same row to the left
+A_this_ValRef <- A_fields_Bindings::this
+B_this_ValRef <- B_fields_Bindings::this
+
+'Edges: methods
+B_methods_Bindings::m2 -> m2_ProcVal
+B_methods_EnvNode <-[norank]- m2_ProcVal::env
+
+'Edges: the class, on the right
+B_statics_Bindings <- B_class_statics_EnvNode
+B_class_statics_EnvNode <- B_ClassVal::staticEnv
+B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
+A_class_statics_EnvNode <-- B_class_statics_EnvNode
+
+'Edges: no effect on layout
+root_Bindings::self -[norank]-> objRef_ValRef
+A_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::super -[norank]-> A_this_ValRef
+objRef_ValRef::val -[norank]-> objectVal_ObjectVal
+A_this_ValRef::val -[norank]-> parent_ObjectVal
+B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+
+
+hide B_class_statics_EnvNode
+hide A_class_statics_EnvNode
+@enduml
+```
 
 The diagram below shows both the object environments (with the chain shown in
 blue and on the left) and static environments (with the chain shown in black and
 on the right).
 
-![Diagram showing both object and static
-environments](./obj-creation-with-static-env.jpg)
+```plantuml
+@startuml
+skinparam fileFontName monospaced
+
+'Environments (the object's chain, blue in Alain's drawings)
+map "root:EnvNode" as root_EnvNode #line:blue {
+}
+
+map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
+}
+
+map "A_methods:EnvNode" as A_methods_EnvNode #line:blue {
+}
+
+map "B_statics:EnvNode" as B_statics_EnvNode #line:blue {
+}
+
+map "B_fields:EnvNode" as B_fields_EnvNode #line:blue {
+}
+
+map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
+}
+
+'Bindings
+map "root:Bindings" as root_Bindings {
+  self =>
+}
+
+map "A_fields:Bindings" as A_fields_Bindings {
+  p1 => nil
+  p2 => nil
+  this =>
+  self =>
+  super => ...
+}
+
+map "A_methods:Bindings" as A_methods_Bindings {
+}
+
+map "B_statics:Bindings" as B_statics_Bindings {
+  myclass =>
+  superclass =>
+  s1 =>
+  s2 =>
+}
+
+map "B_fields:Bindings" as B_fields_Bindings {
+  f1 => nil
+  f2 => nil
+  this =>
+  self =>
+  super =>
+}
+
+map "B_methods:Bindings" as B_methods_Bindings {
+  m1 => ...
+  m2 =>
+}
+
+'References
+map "objRef:ValRef" as objRef_ValRef {
+  val =>
+}
+
+map "A_this:ValRef" as A_this_ValRef {
+  val =>
+}
+
+map "B_this:ValRef" as B_this_ValRef {
+  val =>
+}
+
+'Values
+map "parent:ObjectVal" as parent_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "objectVal:ObjectVal" as objectVal_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "m2:ProcVal" as m2_ProcVal {
+  formals => ...
+  body => ...
+  env =>
+}
+
+'The class and its static environment
+map "B:ClassVal" as B_ClassVal {
+  superClass => ...
+  fields => ...
+  methods => ...
+  staticBindings =>
+  staticEnv =>
+}
+
+map "B_class_statics:EnvNode" as B_class_statics_EnvNode {
+}
+
+map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
+}
+
+'Edges: the object's chain, upward (these set the rows)
+root_EnvNode <-[#blue]- A_fields_EnvNode
+A_fields_EnvNode <-[#blue]- A_methods_EnvNode
+A_methods_EnvNode <-[#blue]- B_statics_EnvNode
+B_statics_EnvNode <-[#blue]- B_fields_EnvNode
+B_fields_EnvNode <-[#blue]- B_methods_EnvNode
+B_methods_EnvNode -[hidden]-> objRef_ValRef
+
+'Edges: each environment's bindings, on the same row to its right
+root_EnvNode -[#blue]> root_Bindings
+A_fields_EnvNode -[#blue]> A_fields_Bindings
+A_methods_EnvNode -[#blue]> A_methods_Bindings
+B_statics_EnvNode -[#blue]> B_statics_Bindings
+B_fields_EnvNode -[#blue]> B_fields_Bindings
+B_methods_EnvNode -[#blue]> B_methods_Bindings
+
+'Edges: objects, on the same row to the left of their environments
+parent_ObjectVal::objectEnv -> A_methods_EnvNode
+objectVal_ObjectVal::objectEnv -> B_methods_EnvNode
+
+'Edges: this, on the same row to the left
+A_this_ValRef <- A_fields_Bindings::this
+B_this_ValRef <- B_fields_Bindings::this
+
+'Edges: methods
+B_methods_Bindings::m2 -> m2_ProcVal
+B_methods_EnvNode <-[norank]- m2_ProcVal::env
+
+'Edges: the class, on the right
+B_statics_Bindings <- B_class_statics_EnvNode
+B_class_statics_EnvNode <- B_ClassVal::staticEnv
+B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
+A_class_statics_EnvNode <-- B_class_statics_EnvNode
+
+'Edges: no effect on layout
+root_Bindings::self -[norank]-> objRef_ValRef
+A_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::self -[norank]-> objRef_ValRef
+B_fields_Bindings::super -[norank]-> A_this_ValRef
+objRef_ValRef::val -[norank]-> objectVal_ObjectVal
+A_this_ValRef::val -[norank]-> parent_ObjectVal
+B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+
+@enduml
+```
 
 ## Static definitions
 
