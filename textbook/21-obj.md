@@ -2224,9 +2224,9 @@ token NEWLINE 'newline'
 
 Evaluating a `DisplayExp` expression results in evaluation of its `<exp>` part
 in the current environment; this value's `str` representation is then displayed
-on standard output, and the value is returned as the value of the `DisplayExp`
-expression. `Display1Exp` is like `DisplayExp` except that the displayed value
-is followed by a single space. The value of a `NewlineExp` expression is `nil`,
+on standard output. The value of the `DisplayExp` expression is `nil`, not the
+displayed value. `Display1Exp` is like `DisplayExp` except that the displayed
+value is followed by a single space. The value of a `NewlineExp` expression is `nil`,
 and a newline is displayed on standard output.
 
 Here are examples of how to use `display`, `display#`, and `newline`:
@@ -2314,9 +2314,10 @@ we introduce a short-hand way of writing this:
 The token `LLANGLE`, defined as the string `!<`, introduces an expression —
 which must evaluate to an environment (class or object) — followed by a sequence
 of zero or more function applications, each preceded by `>`. Each function is
-evaluated in the environment of the previous class or object, and the function
-application itself must return another object, whose environment is then used to
-evaluate the next function, and so on. The entire expression is terminated by a
+evaluated in the environment of the previous class or object. Every application
+except the last must therefore return a class or an object, whose environment is
+then used to evaluate the next function, and so on. The last application can
+return any value, such as a number. The entire expression is terminated by a
 `RRANGLE` token, defined as `!>`. Note that the actual parameter expressions are
 evaluated in the environment in which the entire expression appears.
 
@@ -2382,7 +2383,7 @@ Consider these definitions:
 define c1 =
   class
     method m1 = proc() 1
-    method m2 = proc() <self>m1()
+    method m2 = proc() .<self>m1()
   end
 define c2 =
   class extends c1
