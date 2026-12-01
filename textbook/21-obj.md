@@ -274,23 +274,23 @@ map "B:ClassVal" as B_ClassVal {
   staticEnv =>
 }
 
-map "A:Fields" as A_Fields {
-  p1 =>
-  p2 =>
+object "A:Fields" as A_Fields {
+  p1
+  p2
 }
 
-map "B:Fields" as B_Fields {
-  f1 =>
-  f2 =>
+object "B:Fields" as B_Fields {
+  f1
+  f2
 }
 
 map "A:Methods" as A_Methods {
-  m0 =>
+  m0 => proc ...
 }
 
 map "B:Methods" as B_Methods {
-  m1 =>
-  m2 =>
+  m1 => proc ...
+  m2 => proc ...
 }
 
 'Edges: the static chain, upward
