@@ -213,6 +213,7 @@ define A =
   class
     field p1
     field p2
+    method m0 = proc ...
   end
 
 define B =
@@ -292,6 +293,10 @@ map "B:Fields" as B_Fields {
   f2 =>
 }
 
+map "A:Methods" as A_Methods {
+  m0 =>
+}
+
 map "B:Methods" as B_Methods {
   m1 =>
   m2 =>
@@ -308,6 +313,7 @@ B_statics_EnvNode <- B_ClassVal::staticEnv
 A_ClassVal <-- B_ClassVal::superClass
 A_ClassVal::fields -> A_Fields
 B_ClassVal::fields -> B_Fields
+A_ClassVal::methods -> A_Methods
 B_ClassVal::methods -> B_Methods
 A_ClassVal::staticBindings -> A_statics_Bindings
 A_statics_EnvNode -[norank]-> A_statics_Bindings
@@ -522,6 +528,7 @@ define A =
   class
     field p1
     field p2
+    method m0 = proc ...
   end
 
 define B =
@@ -582,6 +589,7 @@ map "A_fields:Bindings" as A_fields_Bindings {
 }
 
 map "A_methods:Bindings" as A_methods_Bindings {
+  m0 => ...
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
@@ -763,6 +771,7 @@ map "A_fields:Bindings" as A_fields_Bindings {
 }
 
 map "A_methods:Bindings" as A_methods_Bindings {
+  m0 => ...
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
@@ -942,6 +951,7 @@ map "A_fields:Bindings" as A_fields_Bindings {
 }
 
 map "A_methods:Bindings" as A_methods_Bindings {
+  m0 => ...
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
@@ -1113,6 +1123,7 @@ map "A_fields:Bindings" as A_fields_Bindings {
 }
 
 map "A_methods:Bindings" as A_methods_Bindings {
+  m0 => ...
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
@@ -1284,6 +1295,7 @@ map "A_fields:Bindings" as A_fields_Bindings {
 }
 
 map "A_methods:Bindings" as A_methods_Bindings {
+  m0 => ...
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
@@ -1450,6 +1462,7 @@ map "A_fields:Bindings" as A_fields_Bindings {
 }
 
 map "A_methods:Bindings" as A_methods_Bindings {
+  m0 => ...
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
@@ -1613,6 +1626,7 @@ map "A_fields:Bindings" as A_fields_Bindings {
 }
 
 map "A_methods:Bindings" as A_methods_Bindings {
+  m0 => ...
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
@@ -1778,6 +1792,7 @@ map "A_fields:Bindings" as A_fields_Bindings {
 }
 
 map "A_methods:Bindings" as A_methods_Bindings {
+  m0 => ...
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
