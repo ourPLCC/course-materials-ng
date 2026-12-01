@@ -248,22 +248,13 @@ map "B_statics:EnvNode" as B_statics_EnvNode {
 map "B_statics:Bindings" as B_statics_Bindings {
   myclass =>
   superclass =>
-  s1 =>
-  s2 =>
+  s1 => ...
+  s2 => ...
 }
 
 map "A_statics:Bindings" as A_statics_Bindings {
   myclass =>
   superclass =>
-}
-
-'References
-map "s1:ValRef" as s1_ValRef {
-  val => ...
-}
-
-map "s2:ValRef" as s2_ValRef {
-  val => ...
 }
 
 'Values
@@ -322,8 +313,6 @@ B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
 'Edges: static bindings
 B_statics_Bindings::myclass -[norank]-> B_ClassVal
 B_statics_Bindings::superclass -[norank]-> A_ClassVal
-B_statics_Bindings::s1 --> s1_ValRef
-B_statics_Bindings::s2 --> s2_ValRef
 
 @enduml
 ```
