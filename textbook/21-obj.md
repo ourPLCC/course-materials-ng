@@ -602,9 +602,6 @@ map "B_statics:Bindings" as B_statics_Bindings {
 map "B_fields:Bindings" as B_fields_Bindings {
   f1 => nil
   f2 => nil
-  this =>
-  self =>
-  super =>
 }
 
 map "B_methods:Bindings" as B_methods_Bindings {
@@ -679,7 +676,6 @@ objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
 
 'Edges: this, on the same row to the left
 A_this_ValRef <- A_fields_Bindings::this
-B_this_ValRef <- B_fields_Bindings::this
 
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
@@ -694,8 +690,6 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 'Edges: no effect on layout
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::super -[norank]-> A_this_ValRef
 A_this_ValRef::val -[norank]-> parent_ObjectVal
 B_this_ValRef::val -[norank]-> objectVal_ObjectVal
 
@@ -714,11 +708,11 @@ hide parent_ObjectVal
 hide B_statics_EnvNode
 hide B_fields_EnvNode
 hide B_fields_Bindings
-hide B_this_ValRef
-hide objectVal_ObjectVal
 hide B_methods_EnvNode
 hide B_methods_Bindings
 hide m2_ProcVal
+hide objectVal_ObjectVal
+hide B_this_ValRef
 hide B_class_statics_EnvNode
 hide A_class_statics_EnvNode
 @enduml
@@ -784,9 +778,6 @@ map "B_statics:Bindings" as B_statics_Bindings {
 map "B_fields:Bindings" as B_fields_Bindings {
   f1 => nil
   f2 => nil
-  this =>
-  self =>
-  super =>
 }
 
 map "B_methods:Bindings" as B_methods_Bindings {
@@ -861,7 +852,6 @@ objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
 
 'Edges: this, on the same row to the left
 A_this_ValRef <- A_fields_Bindings::this
-B_this_ValRef <- B_fields_Bindings::this
 
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
@@ -876,8 +866,6 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 'Edges: no effect on layout
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::super -[norank]-> A_this_ValRef
 A_this_ValRef::val -[norank]-> parent_ObjectVal
 B_this_ValRef::val -[norank]-> objectVal_ObjectVal
 
@@ -893,11 +881,11 @@ hide parent_ObjectVal
 hide B_statics_EnvNode
 hide B_fields_EnvNode
 hide B_fields_Bindings
-hide B_this_ValRef
-hide objectVal_ObjectVal
 hide B_methods_EnvNode
 hide B_methods_Bindings
 hide m2_ProcVal
+hide objectVal_ObjectVal
+hide B_this_ValRef
 hide B_class_statics_EnvNode
 hide A_class_statics_EnvNode
 @enduml
@@ -964,9 +952,6 @@ map "B_statics:Bindings" as B_statics_Bindings {
 map "B_fields:Bindings" as B_fields_Bindings {
   f1 => nil
   f2 => nil
-  this =>
-  self =>
-  super =>
 }
 
 map "B_methods:Bindings" as B_methods_Bindings {
@@ -1041,7 +1026,6 @@ objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
 
 'Edges: this, on the same row to the left
 A_this_ValRef <- A_fields_Bindings::this
-B_this_ValRef <- B_fields_Bindings::this
 
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
@@ -1056,8 +1040,6 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 'Edges: no effect on layout
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::super -[norank]-> A_this_ValRef
 A_this_ValRef::val -[norank]-> parent_ObjectVal
 B_this_ValRef::val -[norank]-> objectVal_ObjectVal
 
@@ -1065,11 +1047,11 @@ B_this_ValRef::val -[norank]-> objectVal_ObjectVal
 hide B_statics_EnvNode
 hide B_fields_EnvNode
 hide B_fields_Bindings
-hide B_this_ValRef
-hide objectVal_ObjectVal
 hide B_methods_EnvNode
 hide B_methods_Bindings
 hide m2_ProcVal
+hide objectVal_ObjectVal
+hide B_this_ValRef
 hide B_class_statics_EnvNode
 hide A_class_statics_EnvNode
 @enduml
@@ -1136,9 +1118,6 @@ map "B_statics:Bindings" as B_statics_Bindings {
 map "B_fields:Bindings" as B_fields_Bindings {
   f1 => nil
   f2 => nil
-  this =>
-  self =>
-  super =>
 }
 
 map "B_methods:Bindings" as B_methods_Bindings {
@@ -1213,7 +1192,6 @@ objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
 
 'Edges: this, on the same row to the left
 A_this_ValRef <- A_fields_Bindings::this
-B_this_ValRef <- B_fields_Bindings::this
 
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
@@ -1228,27 +1206,24 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 'Edges: no effect on layout
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::super -[norank]-> A_this_ValRef
 A_this_ValRef::val -[norank]-> parent_ObjectVal
 B_this_ValRef::val -[norank]-> objectVal_ObjectVal
 
 
 hide B_fields_EnvNode
 hide B_fields_Bindings
-hide B_this_ValRef
-hide objectVal_ObjectVal
 hide B_methods_EnvNode
 hide B_methods_Bindings
 hide m2_ProcVal
+hide objectVal_ObjectVal
+hide B_this_ValRef
 hide B_class_statics_EnvNode
 hide A_class_statics_EnvNode
 @enduml
 ```
 
 In the fourth step, we extend the environment of the previous step with new
-field bindings. Fields are initialized to `nil`. We also add bindings for
-`this`, `self`, and `super`.
+field bindings. Fields are initialized to `nil`.
 
 ```plantuml
 @startuml
@@ -1308,9 +1283,6 @@ map "B_statics:Bindings" as B_statics_Bindings {
 map "B_fields:Bindings" as B_fields_Bindings {
   f1 => nil
   f2 => nil
-  this =>
-  self =>
-  super =>
 }
 
 map "B_methods:Bindings" as B_methods_Bindings {
@@ -1385,7 +1357,6 @@ objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
 
 'Edges: this, on the same row to the left
 A_this_ValRef <- A_fields_Bindings::this
-B_this_ValRef <- B_fields_Bindings::this
 
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
@@ -1400,8 +1371,6 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 'Edges: no effect on layout
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::super -[norank]-> A_this_ValRef
 A_this_ValRef::val -[norank]-> parent_ObjectVal
 B_this_ValRef::val -[norank]-> objectVal_ObjectVal
 
@@ -1409,6 +1378,8 @@ B_this_ValRef::val -[norank]-> objectVal_ObjectVal
 hide B_methods_EnvNode
 hide B_methods_Bindings
 hide m2_ProcVal
+hide objectVal_ObjectVal
+hide B_this_ValRef
 hide B_class_statics_EnvNode
 hide A_class_statics_EnvNode
 @enduml
@@ -1416,6 +1387,168 @@ hide A_class_statics_EnvNode
 
 In the fifth step, we extend the object environment with method bindings, as was
 done when processing the declarations of a `letrec` expression.
+
+```plantuml
+@startuml
+skinparam fileFontName monospaced
+
+'Environments (the object's chain, blue in Alain's drawings)
+map "root:EnvNode" as root_EnvNode #line:blue {
+}
+
+map "A_statics:EnvNode" as A_statics_EnvNode #line:blue {
+}
+
+map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
+}
+
+map "A_methods:EnvNode" as A_methods_EnvNode #line:blue {
+}
+
+map "B_statics:EnvNode" as B_statics_EnvNode #line:blue {
+}
+
+map "B_fields:EnvNode" as B_fields_EnvNode #line:blue {
+}
+
+map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
+}
+
+'Bindings
+map "root:Bindings" as root_Bindings {
+  self =>
+}
+
+map "A_statics:Bindings" as A_statics_Bindings {
+  myclass =>
+  superclass =>
+}
+
+map "A_fields:Bindings" as A_fields_Bindings {
+  p1 => nil
+  p2 => nil
+  this =>
+  self =>
+  super => ...
+}
+
+map "A_methods:Bindings" as A_methods_Bindings {
+  m0 => ...
+}
+
+map "B_statics:Bindings" as B_statics_Bindings {
+  myclass =>
+  superclass =>
+  s1 =>
+  s2 =>
+}
+
+map "B_fields:Bindings" as B_fields_Bindings {
+  f1 => nil
+  f2 => nil
+}
+
+map "B_methods:Bindings" as B_methods_Bindings {
+  m1 => ...
+  m2 =>
+}
+
+'References
+map "objRef:ValRef" as objRef_ValRef {
+  val => nil
+}
+
+map "A_this:ValRef" as A_this_ValRef {
+  val =>
+}
+
+map "B_this:ValRef" as B_this_ValRef {
+  val =>
+}
+
+'Values
+map "parent:ObjectVal" as parent_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "objectVal:ObjectVal" as objectVal_ObjectVal #line:red {
+  objectEnv =>
+}
+
+map "m2:ProcVal" as m2_ProcVal {
+  formals => ...
+  body => ...
+  env =>
+}
+
+'The class and its static environment
+map "B:ClassVal" as B_ClassVal {
+  superClass => ...
+  fields => ...
+  methods => ...
+  staticBindings =>
+  staticEnv =>
+}
+
+map "B_class_statics:EnvNode" as B_class_statics_EnvNode {
+}
+
+map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
+}
+
+'Edges: the object's chain, upward (these set the rows)
+root_EnvNode <-[#blue]- A_statics_EnvNode
+A_statics_EnvNode <-[#blue]- A_fields_EnvNode
+A_fields_EnvNode <-[#blue]- A_methods_EnvNode
+A_methods_EnvNode <-[#blue]- B_statics_EnvNode
+B_statics_EnvNode <-[#blue]- B_fields_EnvNode
+B_fields_EnvNode <-[#blue]- B_methods_EnvNode
+B_methods_EnvNode -[hidden]-> objRef_ValRef
+
+'Edges: each environment's bindings, on the same row to its right
+root_EnvNode -[#blue]> root_Bindings
+A_statics_EnvNode -[#blue]> A_statics_Bindings
+A_fields_EnvNode -[#blue]> A_fields_Bindings
+A_methods_EnvNode -[#blue]> A_methods_Bindings
+B_statics_EnvNode -[#blue]> B_statics_Bindings
+B_fields_EnvNode -[#blue]> B_fields_Bindings
+B_methods_EnvNode -[#blue]> B_methods_Bindings
+
+'Edges: objects, on the same row to the left of their environments
+parent_ObjectVal::objectEnv -> A_methods_EnvNode
+objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
+
+'Edges: this, on the same row to the left
+A_this_ValRef <- A_fields_Bindings::this
+
+'Edges: methods
+B_methods_Bindings::m2 -> m2_ProcVal
+B_methods_EnvNode <-[norank]- m2_ProcVal::env
+
+'Edges: the class, on the right
+B_statics_Bindings <- B_class_statics_EnvNode
+B_class_statics_EnvNode <- B_ClassVal::staticEnv
+B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
+A_class_statics_EnvNode <-- B_class_statics_EnvNode
+
+'Edges: no effect on layout
+root_Bindings::self -[norank]-> objRef_ValRef
+A_fields_Bindings::self -[norank]-> objRef_ValRef
+A_this_ValRef::val -[norank]-> parent_ObjectVal
+B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+
+
+hide objectVal_ObjectVal
+hide B_this_ValRef
+hide B_class_statics_EnvNode
+hide A_class_statics_EnvNode
+@enduml
+```
+
+In the sixth step, we create the `ObjectVal` instance, whose environment is the
+one built in the previous step. Now that the object exists, we add the bindings
+for `this`, `self`, and `super` to the field bindings of the fourth step: `this`
+refers to the new object, `self` to `objRef`, and `super` to the parent object.
 
 ```plantuml
 @startuml
@@ -1578,7 +1711,7 @@ hide A_class_statics_EnvNode
 @enduml
 ```
 
-In the sixth step, we set `objRef` to refer to the newly created object. The
+In the seventh step, we set `objRef` to refer to the newly created object. The
 `ObjectVal` instance is the value returned by the `new` operator.
 
 ```plantuml
