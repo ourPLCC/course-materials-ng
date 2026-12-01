@@ -444,3 +444,6 @@ TSWLatexianTemp*
 # Claude Code worktrees and scratch
 .claude/worktrees/
 .superpowers/
+
+# macOS
+.DS_Store

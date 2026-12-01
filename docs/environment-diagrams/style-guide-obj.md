@@ -35,8 +35,14 @@ variables share a reference is rarely the point. A function call never makes two
 variables share one, because `OBJ` passes parameters by value only. But `new`
 does: `self` is bound to the same reference in the root and in every other part,
 while each part's `this` and `super` have references of their own. When such
-sharing is the point of a diagram, draw the references, as **style-guide.md**
-describes. We have no worked example of this.
+sharing is the point of a diagram, draw only the shared references, as
+**style-guide.md** describes, and keep every other binding inline. A reference
+that nothing else shares adds a box without showing anything.
+
+The construction steps in the `OBJ` chapter (`textbook/21-obj.md`, "Construction's
+illustration") are the worked example. They draw `objRef`, the reference that
+every part's `self` shares. Each `this` and `super` is an arrow straight to its
+object, and fields and statics stay inline, such as `f1 => nil` and `s1 => ...`.
 
 `...` stands for a value whose box or arrow is not drawn.
 
