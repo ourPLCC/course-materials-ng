@@ -251,6 +251,11 @@ map "B_statics:Bindings" as B_statics_Bindings {
   s2 =>
 }
 
+map "A_statics:Bindings" as A_statics_Bindings {
+  myclass =>
+  superclass =>
+}
+
 'References
 map "s1:ValRef" as s1_ValRef {
   val => ...
@@ -304,6 +309,8 @@ A_ClassVal <-- B_ClassVal::superClass
 A_ClassVal::fields -> A_Fields
 B_ClassVal::fields -> B_Fields
 B_ClassVal::methods -> B_Methods
+A_ClassVal::staticBindings -> A_statics_Bindings
+A_statics_EnvNode -[norank]-> A_statics_Bindings
 B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
 
 'Edges: static bindings
@@ -538,6 +545,9 @@ skinparam fileFontName monospaced
 map "root:EnvNode" as root_EnvNode #line:blue {
 }
 
+map "A_statics:EnvNode" as A_statics_EnvNode #line:blue {
+}
+
 map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
 }
 
@@ -556,6 +566,11 @@ map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
 'Bindings
 map "root:Bindings" as root_Bindings {
   self =>
+}
+
+map "A_statics:Bindings" as A_statics_Bindings {
+  myclass =>
+  superclass =>
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -633,7 +648,8 @@ map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
 }
 
 'Edges: the object's chain, upward (these set the rows)
-root_EnvNode <-[#blue]- A_fields_EnvNode
+root_EnvNode <-[#blue]- A_statics_EnvNode
+A_statics_EnvNode <-[#blue]- A_fields_EnvNode
 A_fields_EnvNode <-[#blue]- A_methods_EnvNode
 A_methods_EnvNode <-[#blue]- B_statics_EnvNode
 B_statics_EnvNode <-[#blue]- B_fields_EnvNode
@@ -642,6 +658,7 @@ B_methods_EnvNode -[hidden]-> objRef_ValRef
 
 'Edges: each environment's bindings, on the same row to its right
 root_EnvNode -[#blue]> root_Bindings
+A_statics_EnvNode -[#blue]> A_statics_Bindings
 A_fields_EnvNode -[#blue]> A_fields_Bindings
 A_methods_EnvNode -[#blue]> A_methods_Bindings
 B_statics_EnvNode -[#blue]> B_statics_Bindings
@@ -678,6 +695,8 @@ B_this_ValRef::val -[norank]-> objectVal_ObjectVal
 hide objRef_ValRef
 hide root_EnvNode
 hide root_Bindings
+hide A_statics_EnvNode
+hide A_statics_Bindings
 hide A_fields_EnvNode
 hide A_fields_Bindings
 hide A_methods_EnvNode
@@ -707,6 +726,9 @@ skinparam fileFontName monospaced
 map "root:EnvNode" as root_EnvNode #line:blue {
 }
 
+map "A_statics:EnvNode" as A_statics_EnvNode #line:blue {
+}
+
 map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
 }
 
@@ -725,6 +747,11 @@ map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
 'Bindings
 map "root:Bindings" as root_Bindings {
   self =>
+}
+
+map "A_statics:Bindings" as A_statics_Bindings {
+  myclass =>
+  superclass =>
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -802,7 +829,8 @@ map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
 }
 
 'Edges: the object's chain, upward (these set the rows)
-root_EnvNode <-[#blue]- A_fields_EnvNode
+root_EnvNode <-[#blue]- A_statics_EnvNode
+A_statics_EnvNode <-[#blue]- A_fields_EnvNode
 A_fields_EnvNode <-[#blue]- A_methods_EnvNode
 A_methods_EnvNode <-[#blue]- B_statics_EnvNode
 B_statics_EnvNode <-[#blue]- B_fields_EnvNode
@@ -811,6 +839,7 @@ B_methods_EnvNode -[hidden]-> objRef_ValRef
 
 'Edges: each environment's bindings, on the same row to its right
 root_EnvNode -[#blue]> root_Bindings
+A_statics_EnvNode -[#blue]> A_statics_Bindings
 A_fields_EnvNode -[#blue]> A_fields_Bindings
 A_methods_EnvNode -[#blue]> A_methods_Bindings
 B_statics_EnvNode -[#blue]> B_statics_Bindings
@@ -844,6 +873,8 @@ A_this_ValRef::val -[norank]-> parent_ObjectVal
 B_this_ValRef::val -[norank]-> objectVal_ObjectVal
 
 
+hide A_statics_EnvNode
+hide A_statics_Bindings
 hide A_fields_EnvNode
 hide A_fields_Bindings
 hide A_methods_EnvNode
@@ -874,6 +905,9 @@ skinparam fileFontName monospaced
 map "root:EnvNode" as root_EnvNode #line:blue {
 }
 
+map "A_statics:EnvNode" as A_statics_EnvNode #line:blue {
+}
+
 map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
 }
 
@@ -892,6 +926,11 @@ map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
 'Bindings
 map "root:Bindings" as root_Bindings {
   self =>
+}
+
+map "A_statics:Bindings" as A_statics_Bindings {
+  myclass =>
+  superclass =>
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -969,7 +1008,8 @@ map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
 }
 
 'Edges: the object's chain, upward (these set the rows)
-root_EnvNode <-[#blue]- A_fields_EnvNode
+root_EnvNode <-[#blue]- A_statics_EnvNode
+A_statics_EnvNode <-[#blue]- A_fields_EnvNode
 A_fields_EnvNode <-[#blue]- A_methods_EnvNode
 A_methods_EnvNode <-[#blue]- B_statics_EnvNode
 B_statics_EnvNode <-[#blue]- B_fields_EnvNode
@@ -978,6 +1018,7 @@ B_methods_EnvNode -[hidden]-> objRef_ValRef
 
 'Edges: each environment's bindings, on the same row to its right
 root_EnvNode -[#blue]> root_Bindings
+A_statics_EnvNode -[#blue]> A_statics_Bindings
 A_fields_EnvNode -[#blue]> A_fields_Bindings
 A_methods_EnvNode -[#blue]> A_methods_Bindings
 B_statics_EnvNode -[#blue]> B_statics_Bindings
@@ -1035,6 +1076,9 @@ skinparam fileFontName monospaced
 map "root:EnvNode" as root_EnvNode #line:blue {
 }
 
+map "A_statics:EnvNode" as A_statics_EnvNode #line:blue {
+}
+
 map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
 }
 
@@ -1053,6 +1097,11 @@ map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
 'Bindings
 map "root:Bindings" as root_Bindings {
   self =>
+}
+
+map "A_statics:Bindings" as A_statics_Bindings {
+  myclass =>
+  superclass =>
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -1130,7 +1179,8 @@ map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
 }
 
 'Edges: the object's chain, upward (these set the rows)
-root_EnvNode <-[#blue]- A_fields_EnvNode
+root_EnvNode <-[#blue]- A_statics_EnvNode
+A_statics_EnvNode <-[#blue]- A_fields_EnvNode
 A_fields_EnvNode <-[#blue]- A_methods_EnvNode
 A_methods_EnvNode <-[#blue]- B_statics_EnvNode
 B_statics_EnvNode <-[#blue]- B_fields_EnvNode
@@ -1139,6 +1189,7 @@ B_methods_EnvNode -[hidden]-> objRef_ValRef
 
 'Edges: each environment's bindings, on the same row to its right
 root_EnvNode -[#blue]> root_Bindings
+A_statics_EnvNode -[#blue]> A_statics_Bindings
 A_fields_EnvNode -[#blue]> A_fields_Bindings
 A_methods_EnvNode -[#blue]> A_methods_Bindings
 B_statics_EnvNode -[#blue]> B_statics_Bindings
@@ -1196,6 +1247,9 @@ skinparam fileFontName monospaced
 map "root:EnvNode" as root_EnvNode #line:blue {
 }
 
+map "A_statics:EnvNode" as A_statics_EnvNode #line:blue {
+}
+
 map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
 }
 
@@ -1214,6 +1268,11 @@ map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
 'Bindings
 map "root:Bindings" as root_Bindings {
   self =>
+}
+
+map "A_statics:Bindings" as A_statics_Bindings {
+  myclass =>
+  superclass =>
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -1291,7 +1350,8 @@ map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
 }
 
 'Edges: the object's chain, upward (these set the rows)
-root_EnvNode <-[#blue]- A_fields_EnvNode
+root_EnvNode <-[#blue]- A_statics_EnvNode
+A_statics_EnvNode <-[#blue]- A_fields_EnvNode
 A_fields_EnvNode <-[#blue]- A_methods_EnvNode
 A_methods_EnvNode <-[#blue]- B_statics_EnvNode
 B_statics_EnvNode <-[#blue]- B_fields_EnvNode
@@ -1300,6 +1360,7 @@ B_methods_EnvNode -[hidden]-> objRef_ValRef
 
 'Edges: each environment's bindings, on the same row to its right
 root_EnvNode -[#blue]> root_Bindings
+A_statics_EnvNode -[#blue]> A_statics_Bindings
 A_fields_EnvNode -[#blue]> A_fields_Bindings
 A_methods_EnvNode -[#blue]> A_methods_Bindings
 B_statics_EnvNode -[#blue]> B_statics_Bindings
@@ -1352,6 +1413,9 @@ skinparam fileFontName monospaced
 map "root:EnvNode" as root_EnvNode #line:blue {
 }
 
+map "A_statics:EnvNode" as A_statics_EnvNode #line:blue {
+}
+
 map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
 }
 
@@ -1370,6 +1434,11 @@ map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
 'Bindings
 map "root:Bindings" as root_Bindings {
   self =>
+}
+
+map "A_statics:Bindings" as A_statics_Bindings {
+  myclass =>
+  superclass =>
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -1447,7 +1516,8 @@ map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
 }
 
 'Edges: the object's chain, upward (these set the rows)
-root_EnvNode <-[#blue]- A_fields_EnvNode
+root_EnvNode <-[#blue]- A_statics_EnvNode
+A_statics_EnvNode <-[#blue]- A_fields_EnvNode
 A_fields_EnvNode <-[#blue]- A_methods_EnvNode
 A_methods_EnvNode <-[#blue]- B_statics_EnvNode
 B_statics_EnvNode <-[#blue]- B_fields_EnvNode
@@ -1456,6 +1526,7 @@ B_methods_EnvNode -[hidden]-> objRef_ValRef
 
 'Edges: each environment's bindings, on the same row to its right
 root_EnvNode -[#blue]> root_Bindings
+A_statics_EnvNode -[#blue]> A_statics_Bindings
 A_fields_EnvNode -[#blue]> A_fields_Bindings
 A_methods_EnvNode -[#blue]> A_methods_Bindings
 B_statics_EnvNode -[#blue]> B_statics_Bindings
@@ -1505,6 +1576,9 @@ skinparam fileFontName monospaced
 map "root:EnvNode" as root_EnvNode #line:blue {
 }
 
+map "A_statics:EnvNode" as A_statics_EnvNode #line:blue {
+}
+
 map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
 }
 
@@ -1523,6 +1597,11 @@ map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
 'Bindings
 map "root:Bindings" as root_Bindings {
   self =>
+}
+
+map "A_statics:Bindings" as A_statics_Bindings {
+  myclass =>
+  superclass =>
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -1600,7 +1679,8 @@ map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
 }
 
 'Edges: the object's chain, upward (these set the rows)
-root_EnvNode <-[#blue]- A_fields_EnvNode
+root_EnvNode <-[#blue]- A_statics_EnvNode
+A_statics_EnvNode <-[#blue]- A_fields_EnvNode
 A_fields_EnvNode <-[#blue]- A_methods_EnvNode
 A_methods_EnvNode <-[#blue]- B_statics_EnvNode
 B_statics_EnvNode <-[#blue]- B_fields_EnvNode
@@ -1609,6 +1689,7 @@ B_methods_EnvNode -[hidden]-> objRef_ValRef
 
 'Edges: each environment's bindings, on the same row to its right
 root_EnvNode -[#blue]> root_Bindings
+A_statics_EnvNode -[#blue]> A_statics_Bindings
 A_fields_EnvNode -[#blue]> A_fields_Bindings
 A_methods_EnvNode -[#blue]> A_methods_Bindings
 B_statics_EnvNode -[#blue]> B_statics_Bindings
@@ -1660,6 +1741,9 @@ skinparam fileFontName monospaced
 map "root:EnvNode" as root_EnvNode #line:blue {
 }
 
+map "A_statics:EnvNode" as A_statics_EnvNode #line:blue {
+}
+
 map "A_fields:EnvNode" as A_fields_EnvNode #line:blue {
 }
 
@@ -1678,6 +1762,11 @@ map "B_methods:EnvNode" as B_methods_EnvNode #line:blue {
 'Bindings
 map "root:Bindings" as root_Bindings {
   self =>
+}
+
+map "A_statics:Bindings" as A_statics_Bindings {
+  myclass =>
+  superclass =>
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -1755,7 +1844,8 @@ map "A_class_statics:EnvNode" as A_class_statics_EnvNode {
 }
 
 'Edges: the object's chain, upward (these set the rows)
-root_EnvNode <-[#blue]- A_fields_EnvNode
+root_EnvNode <-[#blue]- A_statics_EnvNode
+A_statics_EnvNode <-[#blue]- A_fields_EnvNode
 A_fields_EnvNode <-[#blue]- A_methods_EnvNode
 A_methods_EnvNode <-[#blue]- B_statics_EnvNode
 B_statics_EnvNode <-[#blue]- B_fields_EnvNode
@@ -1764,6 +1854,7 @@ B_methods_EnvNode -[hidden]-> objRef_ValRef
 
 'Edges: each environment's bindings, on the same row to its right
 root_EnvNode -[#blue]> root_Bindings
+A_statics_EnvNode -[#blue]> A_statics_Bindings
 A_fields_EnvNode -[#blue]> A_fields_Bindings
 A_methods_EnvNode -[#blue]> A_methods_Bindings
 B_statics_EnvNode -[#blue]> B_statics_Bindings
