@@ -834,6 +834,8 @@ A_fields_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::this -[norank]-> parent_ObjectVal
 
 
+hide root_EnvNode
+hide root_Bindings
 hide A_statics_EnvNode
 hide A_statics_Bindings
 hide A_fields_EnvNode
