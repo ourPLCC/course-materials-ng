@@ -188,8 +188,8 @@ itself, and another binds the identifier `superclass` to (a reference to) the
 superclass of this class.
 
 If the class expression does not have an `extends` part, its superclass defaults
-to the unnamed "parentless" class (a static `EnvClass` Python object) whose
-static environment is the top-level program environment — so top-level variables
+to a new, unnamed "parentless" class (an `EnvClass` Python object) whose static
+environment is the top-level program environment — so top-level variables
 that have been `define`d are visible. In this way, all of the right-hand side
 expressions in the `static` definitions of such a class have access to the other
 static bindings in the class itself as well as the top-level bindings.
@@ -395,9 +395,10 @@ Here is the code for the `EnvClass` initializer:
         self.staticEnv = env
 ```
 
-The `EnvClass` defines a static `envClass` Python object that is a "singleton"
-instance of an `EnvClass`. This `envClass` object is the root of the class
-hierarchy tree whose `staticEnv` is the top-level environment.
+The static method `EnvClass.envClass()` returns a new `EnvClass` whose
+`staticEnv` is the top-level environment. Each class without an `extends` part
+gets its own, but they all share that one environment, so together they play the
+role of the root of the class hierarchy.
 
 A standard class (an instance of the Python `StdClass` class) has a similar
 constructor, except that it builds on the environment of its superclass as
@@ -1941,8 +1942,8 @@ define x = 3
 In the class that extends `c`, the value of `x` on the right-hand side of the
 `static y = x` expression can be found in the static environment of superclass
 `c`. But `c` does not define a variable `x`, so the value of `x` must be found
-in the static environment of *its* superclass, the singleton `EnvClass` that
-captures the top-level environment. Since `x` in the top-level environment is
+in the static environment of *its* superclass, an `EnvClass` that captures the
+top-level environment. Since `x` in the top-level environment is
 bound to `3`, the variable `y` is bound to `3` as well, so this expression
 evaluates to `3`.
 
