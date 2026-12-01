@@ -253,13 +253,13 @@ map "B_statics:Bindings" as B_statics_Bindings {
 }
 
 map "A_statics:Bindings" as A_statics_Bindings {
-  myclass =>
-  superclass =>
+  myclass => ...
+  superclass => ...
 }
 
 'Values
 map "A:ClassVal" as A_ClassVal {
-  superClass =>
+  superClass => ...
   fields =>
   methods =>
   staticBindings =>
@@ -565,8 +565,8 @@ map "root:Bindings" as root_Bindings {
 }
 
 map "A_statics:Bindings" as A_statics_Bindings {
-  myclass =>
-  superclass =>
+  myclass => ...
+  superclass => ...
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -582,10 +582,10 @@ map "A_methods:Bindings" as A_methods_Bindings {
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
-  myclass =>
-  superclass =>
-  s1 =>
-  s2 =>
+  myclass => ...
+  superclass => ...
+  s1 => ...
+  s2 => ...
 }
 
 map "B_fields:Bindings" as B_fields_Bindings {
@@ -727,8 +727,8 @@ map "root:Bindings" as root_Bindings {
 }
 
 map "A_statics:Bindings" as A_statics_Bindings {
-  myclass =>
-  superclass =>
+  myclass => ...
+  superclass => ...
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -744,10 +744,10 @@ map "A_methods:Bindings" as A_methods_Bindings {
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
-  myclass =>
-  superclass =>
-  s1 =>
-  s2 =>
+  myclass => ...
+  superclass => ...
+  s1 => ...
+  s2 => ...
 }
 
 map "B_fields:Bindings" as B_fields_Bindings {
@@ -887,8 +887,8 @@ map "root:Bindings" as root_Bindings {
 }
 
 map "A_statics:Bindings" as A_statics_Bindings {
-  myclass =>
-  superclass =>
+  myclass => ...
+  superclass => ...
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -904,10 +904,10 @@ map "A_methods:Bindings" as A_methods_Bindings {
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
-  myclass =>
-  superclass =>
-  s1 =>
-  s2 =>
+  myclass => ...
+  superclass => ...
+  s1 => ...
+  s2 => ...
 }
 
 map "B_fields:Bindings" as B_fields_Bindings {
@@ -1040,8 +1040,8 @@ map "root:Bindings" as root_Bindings {
 }
 
 map "A_statics:Bindings" as A_statics_Bindings {
-  myclass =>
-  superclass =>
+  myclass => ...
+  superclass => ...
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -1057,10 +1057,10 @@ map "A_methods:Bindings" as A_methods_Bindings {
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
-  myclass =>
-  superclass =>
-  s1 =>
-  s2 =>
+  myclass => ...
+  superclass => ...
+  s1 => ...
+  s2 => ...
 }
 
 map "B_fields:Bindings" as B_fields_Bindings {
@@ -1192,8 +1192,8 @@ map "root:Bindings" as root_Bindings {
 }
 
 map "A_statics:Bindings" as A_statics_Bindings {
-  myclass =>
-  superclass =>
+  myclass => ...
+  superclass => ...
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -1209,10 +1209,10 @@ map "A_methods:Bindings" as A_methods_Bindings {
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
-  myclass =>
-  superclass =>
-  s1 =>
-  s2 =>
+  myclass => ...
+  superclass => ...
+  s1 => ...
+  s2 => ...
 }
 
 map "B_fields:Bindings" as B_fields_Bindings {
@@ -1342,8 +1342,8 @@ map "root:Bindings" as root_Bindings {
 }
 
 map "A_statics:Bindings" as A_statics_Bindings {
-  myclass =>
-  superclass =>
+  myclass => ...
+  superclass => ...
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -1359,10 +1359,10 @@ map "A_methods:Bindings" as A_methods_Bindings {
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
-  myclass =>
-  superclass =>
-  s1 =>
-  s2 =>
+  myclass => ...
+  superclass => ...
+  s1 => ...
+  s2 => ...
 }
 
 map "B_fields:Bindings" as B_fields_Bindings {
@@ -1491,8 +1491,8 @@ map "root:Bindings" as root_Bindings {
 }
 
 map "A_statics:Bindings" as A_statics_Bindings {
-  myclass =>
-  superclass =>
+  myclass => ...
+  superclass => ...
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -1508,10 +1508,10 @@ map "A_methods:Bindings" as A_methods_Bindings {
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
-  myclass =>
-  superclass =>
-  s1 =>
-  s2 =>
+  myclass => ...
+  superclass => ...
+  s1 => ...
+  s2 => ...
 }
 
 map "B_fields:Bindings" as B_fields_Bindings {
@@ -1643,8 +1643,8 @@ map "root:Bindings" as root_Bindings {
 }
 
 map "A_statics:Bindings" as A_statics_Bindings {
-  myclass =>
-  superclass =>
+  myclass => ...
+  superclass => ...
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -1660,10 +1660,10 @@ map "A_methods:Bindings" as A_methods_Bindings {
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
-  myclass =>
-  superclass =>
-  s1 =>
-  s2 =>
+  myclass => ...
+  superclass => ...
+  s1 => ...
+  s2 => ...
 }
 
 map "B_fields:Bindings" as B_fields_Bindings {
@@ -1797,8 +1797,8 @@ map "root:Bindings" as root_Bindings {
 }
 
 map "A_statics:Bindings" as A_statics_Bindings {
-  myclass =>
-  superclass =>
+  myclass => ...
+  superclass => ...
 }
 
 map "A_fields:Bindings" as A_fields_Bindings {
@@ -1814,10 +1814,10 @@ map "A_methods:Bindings" as A_methods_Bindings {
 }
 
 map "B_statics:Bindings" as B_statics_Bindings {
-  myclass =>
-  superclass =>
-  s1 =>
-  s2 =>
+  myclass => ...
+  superclass => ...
+  s1 => ...
+  s2 => ...
 }
 
 map "B_fields:Bindings" as B_fields_Bindings {
