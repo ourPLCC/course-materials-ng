@@ -614,14 +614,6 @@ map "objRef:ValRef" as objRef_ValRef {
   val => nil
 }
 
-map "A_this:ValRef" as A_this_ValRef {
-  val =>
-}
-
-map "B_this:ValRef" as B_this_ValRef {
-  val =>
-}
-
 'Values
 map "parent:ObjectVal" as parent_ObjectVal #line:red {
   objectEnv =>
@@ -674,9 +666,6 @@ B_methods_EnvNode -[#blue]> B_methods_Bindings
 parent_ObjectVal::objectEnv -> A_methods_EnvNode
 objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
 
-'Edges: this, on the same row to the left
-A_this_ValRef <- A_fields_Bindings::this
-
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
 B_methods_EnvNode <-[norank]- m2_ProcVal::env
@@ -690,8 +679,7 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 'Edges: no effect on layout
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
-A_this_ValRef::val -[norank]-> parent_ObjectVal
-B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+A_fields_Bindings::this -[norank]-> parent_ObjectVal
 
 
 hide objRef_ValRef
@@ -703,7 +691,6 @@ hide A_fields_EnvNode
 hide A_fields_Bindings
 hide A_methods_EnvNode
 hide A_methods_Bindings
-hide A_this_ValRef
 hide parent_ObjectVal
 hide B_statics_EnvNode
 hide B_fields_EnvNode
@@ -712,7 +699,6 @@ hide B_methods_EnvNode
 hide B_methods_Bindings
 hide m2_ProcVal
 hide objectVal_ObjectVal
-hide B_this_ValRef
 hide B_class_statics_EnvNode
 hide A_class_statics_EnvNode
 @enduml
@@ -790,14 +776,6 @@ map "objRef:ValRef" as objRef_ValRef {
   val => nil
 }
 
-map "A_this:ValRef" as A_this_ValRef {
-  val =>
-}
-
-map "B_this:ValRef" as B_this_ValRef {
-  val =>
-}
-
 'Values
 map "parent:ObjectVal" as parent_ObjectVal #line:red {
   objectEnv =>
@@ -850,9 +828,6 @@ B_methods_EnvNode -[#blue]> B_methods_Bindings
 parent_ObjectVal::objectEnv -> A_methods_EnvNode
 objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
 
-'Edges: this, on the same row to the left
-A_this_ValRef <- A_fields_Bindings::this
-
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
 B_methods_EnvNode <-[norank]- m2_ProcVal::env
@@ -866,8 +841,7 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 'Edges: no effect on layout
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
-A_this_ValRef::val -[norank]-> parent_ObjectVal
-B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+A_fields_Bindings::this -[norank]-> parent_ObjectVal
 
 
 hide A_statics_EnvNode
@@ -876,7 +850,6 @@ hide A_fields_EnvNode
 hide A_fields_Bindings
 hide A_methods_EnvNode
 hide A_methods_Bindings
-hide A_this_ValRef
 hide parent_ObjectVal
 hide B_statics_EnvNode
 hide B_fields_EnvNode
@@ -885,7 +858,6 @@ hide B_methods_EnvNode
 hide B_methods_Bindings
 hide m2_ProcVal
 hide objectVal_ObjectVal
-hide B_this_ValRef
 hide B_class_statics_EnvNode
 hide A_class_statics_EnvNode
 @enduml
@@ -964,14 +936,6 @@ map "objRef:ValRef" as objRef_ValRef {
   val => nil
 }
 
-map "A_this:ValRef" as A_this_ValRef {
-  val =>
-}
-
-map "B_this:ValRef" as B_this_ValRef {
-  val =>
-}
-
 'Values
 map "parent:ObjectVal" as parent_ObjectVal #line:red {
   objectEnv =>
@@ -1024,9 +988,6 @@ B_methods_EnvNode -[#blue]> B_methods_Bindings
 parent_ObjectVal::objectEnv -> A_methods_EnvNode
 objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
 
-'Edges: this, on the same row to the left
-A_this_ValRef <- A_fields_Bindings::this
-
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
 B_methods_EnvNode <-[norank]- m2_ProcVal::env
@@ -1040,8 +1001,7 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 'Edges: no effect on layout
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
-A_this_ValRef::val -[norank]-> parent_ObjectVal
-B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+A_fields_Bindings::this -[norank]-> parent_ObjectVal
 
 
 hide B_statics_EnvNode
@@ -1051,7 +1011,6 @@ hide B_methods_EnvNode
 hide B_methods_Bindings
 hide m2_ProcVal
 hide objectVal_ObjectVal
-hide B_this_ValRef
 hide B_class_statics_EnvNode
 hide A_class_statics_EnvNode
 @enduml
@@ -1130,14 +1089,6 @@ map "objRef:ValRef" as objRef_ValRef {
   val => nil
 }
 
-map "A_this:ValRef" as A_this_ValRef {
-  val =>
-}
-
-map "B_this:ValRef" as B_this_ValRef {
-  val =>
-}
-
 'Values
 map "parent:ObjectVal" as parent_ObjectVal #line:red {
   objectEnv =>
@@ -1190,9 +1141,6 @@ B_methods_EnvNode -[#blue]> B_methods_Bindings
 parent_ObjectVal::objectEnv -> A_methods_EnvNode
 objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
 
-'Edges: this, on the same row to the left
-A_this_ValRef <- A_fields_Bindings::this
-
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
 B_methods_EnvNode <-[norank]- m2_ProcVal::env
@@ -1206,8 +1154,7 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 'Edges: no effect on layout
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
-A_this_ValRef::val -[norank]-> parent_ObjectVal
-B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+A_fields_Bindings::this -[norank]-> parent_ObjectVal
 
 
 hide B_fields_EnvNode
@@ -1216,7 +1163,6 @@ hide B_methods_EnvNode
 hide B_methods_Bindings
 hide m2_ProcVal
 hide objectVal_ObjectVal
-hide B_this_ValRef
 hide B_class_statics_EnvNode
 hide A_class_statics_EnvNode
 @enduml
@@ -1295,14 +1241,6 @@ map "objRef:ValRef" as objRef_ValRef {
   val => nil
 }
 
-map "A_this:ValRef" as A_this_ValRef {
-  val =>
-}
-
-map "B_this:ValRef" as B_this_ValRef {
-  val =>
-}
-
 'Values
 map "parent:ObjectVal" as parent_ObjectVal #line:red {
   objectEnv =>
@@ -1355,9 +1293,6 @@ B_methods_EnvNode -[#blue]> B_methods_Bindings
 parent_ObjectVal::objectEnv -> A_methods_EnvNode
 objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
 
-'Edges: this, on the same row to the left
-A_this_ValRef <- A_fields_Bindings::this
-
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
 B_methods_EnvNode <-[norank]- m2_ProcVal::env
@@ -1371,15 +1306,13 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 'Edges: no effect on layout
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
-A_this_ValRef::val -[norank]-> parent_ObjectVal
-B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+A_fields_Bindings::this -[norank]-> parent_ObjectVal
 
 
 hide B_methods_EnvNode
 hide B_methods_Bindings
 hide m2_ProcVal
 hide objectVal_ObjectVal
-hide B_this_ValRef
 hide B_class_statics_EnvNode
 hide A_class_statics_EnvNode
 @enduml
@@ -1458,14 +1391,6 @@ map "objRef:ValRef" as objRef_ValRef {
   val => nil
 }
 
-map "A_this:ValRef" as A_this_ValRef {
-  val =>
-}
-
-map "B_this:ValRef" as B_this_ValRef {
-  val =>
-}
-
 'Values
 map "parent:ObjectVal" as parent_ObjectVal #line:red {
   objectEnv =>
@@ -1518,9 +1443,6 @@ B_methods_EnvNode -[#blue]> B_methods_Bindings
 parent_ObjectVal::objectEnv -> A_methods_EnvNode
 objectVal_ObjectVal::objectEnv -[hidden]-> B_methods_EnvNode
 
-'Edges: this, on the same row to the left
-A_this_ValRef <- A_fields_Bindings::this
-
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
 B_methods_EnvNode <-[norank]- m2_ProcVal::env
@@ -1534,12 +1456,10 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 'Edges: no effect on layout
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
-A_this_ValRef::val -[norank]-> parent_ObjectVal
-B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+A_fields_Bindings::this -[norank]-> parent_ObjectVal
 
 
 hide objectVal_ObjectVal
-hide B_this_ValRef
 hide B_class_statics_EnvNode
 hide A_class_statics_EnvNode
 @enduml
@@ -1623,14 +1543,6 @@ map "objRef:ValRef" as objRef_ValRef {
   val => nil
 }
 
-map "A_this:ValRef" as A_this_ValRef {
-  val =>
-}
-
-map "B_this:ValRef" as B_this_ValRef {
-  val =>
-}
-
 'Values
 map "parent:ObjectVal" as parent_ObjectVal #line:red {
   objectEnv =>
@@ -1683,10 +1595,6 @@ B_methods_EnvNode -[#blue]> B_methods_Bindings
 parent_ObjectVal::objectEnv -> A_methods_EnvNode
 objectVal_ObjectVal::objectEnv -> B_methods_EnvNode
 
-'Edges: this, on the same row to the left
-A_this_ValRef <- A_fields_Bindings::this
-B_this_ValRef <- B_fields_Bindings::this
-
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
 B_methods_EnvNode <-[norank]- m2_ProcVal::env
@@ -1701,9 +1609,9 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
 B_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::super -[norank]-> A_this_ValRef
-A_this_ValRef::val -[norank]-> parent_ObjectVal
-B_this_ValRef::val -[norank]-> objectVal_ObjectVal
+A_fields_Bindings::this -[norank]-> parent_ObjectVal
+B_fields_Bindings::this -[norank]-> objectVal_ObjectVal
+B_fields_Bindings::super -[norank]-> parent_ObjectVal
 
 
 hide B_class_statics_EnvNode
@@ -1787,14 +1695,6 @@ map "objRef:ValRef" as objRef_ValRef {
   val =>
 }
 
-map "A_this:ValRef" as A_this_ValRef {
-  val =>
-}
-
-map "B_this:ValRef" as B_this_ValRef {
-  val =>
-}
-
 'Values
 map "parent:ObjectVal" as parent_ObjectVal #line:red {
   objectEnv =>
@@ -1847,10 +1747,6 @@ B_methods_EnvNode -[#blue]> B_methods_Bindings
 parent_ObjectVal::objectEnv -> A_methods_EnvNode
 objectVal_ObjectVal::objectEnv -> B_methods_EnvNode
 
-'Edges: this, on the same row to the left
-A_this_ValRef <- A_fields_Bindings::this
-B_this_ValRef <- B_fields_Bindings::this
-
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
 B_methods_EnvNode <-[norank]- m2_ProcVal::env
@@ -1865,10 +1761,10 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
 B_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::super -[norank]-> A_this_ValRef
+A_fields_Bindings::this -[norank]-> parent_ObjectVal
+B_fields_Bindings::this -[norank]-> objectVal_ObjectVal
+B_fields_Bindings::super -[norank]-> parent_ObjectVal
 objRef_ValRef::val -[norank]-> objectVal_ObjectVal
-A_this_ValRef::val -[norank]-> parent_ObjectVal
-B_this_ValRef::val -[norank]-> objectVal_ObjectVal
 
 
 hide B_class_statics_EnvNode
@@ -1953,14 +1849,6 @@ map "objRef:ValRef" as objRef_ValRef {
   val =>
 }
 
-map "A_this:ValRef" as A_this_ValRef {
-  val =>
-}
-
-map "B_this:ValRef" as B_this_ValRef {
-  val =>
-}
-
 'Values
 map "parent:ObjectVal" as parent_ObjectVal #line:red {
   objectEnv =>
@@ -2013,10 +1901,6 @@ B_methods_EnvNode -[#blue]> B_methods_Bindings
 parent_ObjectVal::objectEnv -> A_methods_EnvNode
 objectVal_ObjectVal::objectEnv -> B_methods_EnvNode
 
-'Edges: this, on the same row to the left
-A_this_ValRef <- A_fields_Bindings::this
-B_this_ValRef <- B_fields_Bindings::this
-
 'Edges: methods
 B_methods_Bindings::m2 -> m2_ProcVal
 B_methods_EnvNode <-[norank]- m2_ProcVal::env
@@ -2031,10 +1915,10 @@ A_class_statics_EnvNode <-- B_class_statics_EnvNode
 root_Bindings::self -[norank]-> objRef_ValRef
 A_fields_Bindings::self -[norank]-> objRef_ValRef
 B_fields_Bindings::self -[norank]-> objRef_ValRef
-B_fields_Bindings::super -[norank]-> A_this_ValRef
+A_fields_Bindings::this -[norank]-> parent_ObjectVal
+B_fields_Bindings::this -[norank]-> objectVal_ObjectVal
+B_fields_Bindings::super -[norank]-> parent_ObjectVal
 objRef_ValRef::val -[norank]-> objectVal_ObjectVal
-A_this_ValRef::val -[norank]-> parent_ObjectVal
-B_this_ValRef::val -[norank]-> objectVal_ObjectVal
 
 @enduml
 ```
