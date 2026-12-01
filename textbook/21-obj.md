@@ -211,6 +211,8 @@ below:
 ```
 define A =
   class
+    field p1
+    field p2
   end
 
 define B =
@@ -275,6 +277,11 @@ map "B:ClassVal" as B_ClassVal {
   staticEnv =>
 }
 
+map "A:Fields" as A_Fields {
+  p1 =>
+  p2 =>
+}
+
 map "B:Fields" as B_Fields {
   f1 =>
   f2 =>
@@ -294,6 +301,7 @@ B_statics_EnvNode -> B_statics_Bindings
 A_statics_EnvNode <- A_ClassVal::staticEnv
 B_statics_EnvNode <- B_ClassVal::staticEnv
 A_ClassVal <-- B_ClassVal::superClass
+A_ClassVal::fields -> A_Fields
 B_ClassVal::fields -> B_Fields
 B_ClassVal::methods -> B_Methods
 B_ClassVal::staticBindings -[norank]-> B_statics_Bindings
@@ -505,6 +513,8 @@ previous example. We reproduce these definitions below.
 ```
 define A =
   class
+    field p1
+    field p2
   end
 
 define B =
