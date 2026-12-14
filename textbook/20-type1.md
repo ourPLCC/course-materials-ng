@@ -65,7 +65,7 @@ method is defined as follows:
 
 ```python
 def checkEquals(self, t):
-    t.checkIntType(self)
+    t.checkBoolType(self)
 
 def checkBoolType(self, t):
     pass    # this BoolType equals any other BoolType
